@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Workshops - Bean Boutique</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  
+  <header>
+    <div class="logo">
+      <a href="../index.html"><img src="../images/logo.png" alt="Bean Boutique Logo"></a>
+    </div>
+    <nav>
+      <ul class="nav-links">
+         <li><a href="../index.html"><i class="fas fa-home"></i> Home Page</a></li>
+        <li><a href="../htmlpages/coffee.html"><i class="fas fa-mug-hot"></i> Coffee Selection</a></li>
+        <li><a href="../htmlpages/brewing-equipment.html"><i class="fas fa-blender"></i> Brewing Equipment</a></li>
+        <li><a href="../htmlpages/events.html" class="active"><i class="fas fa-calendar-alt"></i> Events & Workshops</a></li>
+        <li><a href="../htmlpages/cart.html"><i class="fas fa-shopping-cart"></i> Shopping Cart</a></li>
+        <li><a href="../htmlpages/offers.html"><i class="fas fa-tags"></i> Special Offers</a></li>
+      </ul>
+      
+    </nav>
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+      </div>
+      
+  </header>
+
+  <main>
+    <section class="events">
+
+      
+      <div class="highlight-banner">
+        <img src="../images/events.jpg" alt="Upcoming Events Poster">
+        <div class="banner-text">
+          <h2>Upcoming Events at Bean Boutique</h2>
+         
+          
+          
+        </div>
+      </div>
+
+          <div class="event-grid">
+            <div class="event-card">
+              <h3>October 5</h3>
+              <p><strong>Latte Art Competition</strong><br>Show off your coffee art skills!</p>
+            </div>
+            <div class="event-card">
+              <h3>October 8</h3>
+              <p><strong>Coffee Tasting</strong><br>Explore the flavors of our premium beans.</p>
+            </div>
+            <div class="event-card">
+              <h3>October 31</h3>
+              <p><strong>Coffee & Conversations</strong><br>Meet fellow coffee lovers and chat with our roasters.</p>
+            </div>
+            <div class="event-card">
+              <h3>TBA</h3>
+              <p><strong>Meet the Roaster (Pop-Up)</strong><br>Date: To Be Announced.</p>
+            </div>
+            <div class="event-card">
+              <h3>Special</h3>
+              <p><strong>Home Brewing Class</strong><br>Limited seats available. Sign up early!</p>
+            </div>
+          </div>
+        
+
+      
+      <div id="register" class="registration">
+        <h2>Register for Upcoming Events</h2>
+        <form>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="event">Select Event</label>
+          <select id="event" name="event" required>
+            <option value="">--Choose an Event--</option>
+            <option>Latte Art Competition</option>
+            <option>Coffee Tasting</option>
+            <option>Coffee & Conversations</option>
+            <option>Meet the Roaster (Pop-Up)</option>
+            <option>Home Brewing Class (Limited Seating)</option>
+          </select>
+
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+      
+      <div class="past-events">
+        <h2>Past Events</h2>
+        <div class="event-gallery">
+          <div class="event-card">
+            <img src="../images/latte_art_workshop.jpg" alt="Latte Art Workshop">
+            <h3>Latte Art Workshop</h3>
+            <p>Hands-on class where participants learned latte art designs and pouring techniques.</p>
+          </div>
+          <div class="event-card">
+            <img src="../images/coffee_testing.jpg" alt="Coffee Tasting Session">
+            <h3>Coffee Tasting Session</h3>
+            <p>Participants explored different single-origin coffees and learned about tasting notes and aroma profiles.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  
+  <footer>
+    <p>&copy; 2025 Bean Boutique. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+  
+  </script>
+
+</body>
+</html>

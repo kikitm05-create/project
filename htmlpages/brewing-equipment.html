@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brewing Equipment</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="../index.html"><img src="../images/logo.png" alt="Bean Boutique Logo"></a>
+    </div>
+    <nav>
+      <ul class="nav-links">
+         <li><a href="../index.html"><i class="fas fa-home"></i> Home Page</a></li>
+        <li><a href="../htmlpages/coffee.html"><i class="fas fa-mug-hot"></i> Coffee Selection</a></li>
+        <li><a href="../htmlpages/brewing-equipment.html" class="active"><i class="fas fa-blender"></i> Brewing Equipment</a></li>
+        <li><a href="../htmlpages/events.html"><i class="fas fa-calendar-alt"></i> Events & Workshops</a></li>
+        <li><a href="../htmlpages/cart.html"><i class="fas fa-shopping-cart"></i> Shopping Cart</a></li>
+        <li><a href="../htmlpages/offers.html"><i class="fas fa-tags"></i> Special Offers</a></li>
+      </ul>
+      
+    </nav>
+<div class="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+        </div>
+  </header>
+
+  <main>
+    <section class="brewing-tools">
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/espresso.jpg" alt="Espresso Machine" loading="lazy">
+        </div>
+        <h3>Espresso Machine</h3>
+        <p>Professional-grade espresso machine for rich, aromatic coffee.<br>
+        <strong>Tip:</strong> Preheat, tamp evenly, and clean daily.</p>
+        <span class="price">$499</span>
+        <button class="add-to-cart" data-name="Espresso Machine" data-price="499" data-image="esspresso.jpg">Add to Cart</button>
+      </article>
+
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/frenchpress.jpg" alt="French Press" loading="lazy">
+        </div>
+        <h3>French Press</h3>
+        <p>Classic French press for bold, full-bodied coffee.<br>
+        <strong>Tip:</strong> Use coarse grind and steep for 4 minutes.</p>
+        <span class="price">$39</span>
+        <button class="add-to-cart" data-name="French Press" data-price="39" data-image="frenchpress.jpg">Add to Cart</button>
+      </article>
+
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/brewing.jpg" alt="Coffee Grinder" loading="lazy">
+        </div>
+        <h3>Coffee Grinder</h3>
+        <p>Adjustable burr grinder with precision settings.<br>
+        <strong>Tip:</strong> Grind just before brewing for freshness.</p>
+        <span class="price">$79</span>
+        <button class="add-to-cart" data-name="Coffee Grinder" data-price="79" data-image="brewing.jpg">Add to Cart</button>
+      </article>
+
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/pour_over.jpg" alt="Pour-Over Dripper" loading="lazy">
+        </div>
+        <h3>Pour-Over Dripper</h3>
+        <p>Elegant method for clean, bright coffee.<br>
+        <strong>Tip:</strong> Rinse filter, pour slowly, keep water at 90–96°C.</p>
+        <span class="price">$25</span>
+        <button class="add-to-cart" data-name="Pour-Over Dripper" data-price="25" data-image="pour_over.jpg">Add to Cart</button>
+      </article>
+
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/aeropress.jpg" alt="AeroPress" loading="lazy">
+        </div>
+        <h3>AeroPress</h3>
+        <p>Compact, travel-friendly coffee maker.<br>
+        <strong>Tip:</strong> Adjust steep time and pressure to taste.</p>
+        <span class="price">$45</span>
+        <button class="add-to-cart" data-name="AeroPress" data-price="45" data-image="aeropress.jpg">Add to Cart</button>
+      </article>
+
+      <article class="equipment">
+        <div class="img-wrap">
+          <img src="../images/moka_pot.jpg" alt="Moka Pot" loading="lazy">
+        </div>
+        <h3>Moka Pot</h3>
+        <p>Classic Italian stovetop brewer for strong coffee.<br>
+        <strong>Tip:</strong> Fill below valve, use medium-fine grind, remove once gurgling.</p>
+        <span class="price">$55</span>
+        <button class="add-to-cart" data-name="Moka Pot" data-price="55" data-image="moka_pot.jpg">Add to Cart</button>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Bean Boutique. All Rights Reserved.</p>
+  </footer>
+
+  
+  <script>
+
+    const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const addButtons = document.querySelectorAll(".add-to-cart");
+
+  addButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const name = button.dataset.name;
+      const price = button.dataset.price;
+      const image = button.dataset.image;
+
+      let cart = localStorage.getItem("cart");
+      let items = cart ? cart.split("||") : [];
+
+      
+      let found = false;
+      for (let i = 0; i < items.length; i++) {
+        let parts = items[i].split("|");
+        if (parts[0] === name) {
+          parts[3] = parseInt(parts[3]) + 1; 
+          items[i] = parts.join("|");
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        items.push(`${name}|${price}|${image}|1`);
+      }
+
+      localStorage.setItem("cart", items.join("||"));
+
+      alert(`${name} added to cart!`);
+    });
+  });
+});
+
+  
+    
+  </script>
+</body>
+</html>

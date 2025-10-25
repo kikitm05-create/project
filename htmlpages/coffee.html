@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Selection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+      <div class="logo">
+          <a href="../index.html"><img src="../images/logo.png" alt="Bean Boutique Logo"></a>
+      </div>
+      <nav>
+          <ul class="nav-links">
+              <li><a href="../index.html"><i class="fas fa-home"></i> Home Page</a></li>
+              <li><a href="../htmlpages/coffee.html" class="active"><i class="fas fa-mug-hot"></i> Coffee Selection</a></li>
+              <li><a href="../htmlpages/brewing-equipment.html"><i class="fas fa-blender"></i> Brewing Equipment</a></li>
+              <li><a href="../htmlpages/events.html"><i class="fas fa-calendar-alt"></i> Events & Workshops</a></li>
+              <li><a href="../htmlpages/cart.html"><i class="fas fa-shopping-cart"></i> Shopping Cart</a></li>
+              <li><a href="../htmlpages/offers.html"><i class="fas fa-tags"></i> Special Offers</a></li>
+          </ul>
+      </nav>
+
+      <div class="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+  </header>
+
+  <main>
+    <h1>Our Coffee Catalogue</h1>
+
+    <div class="search-container">
+    <input type="text" id="searchBox" placeholder="Search for your favourite coffee..." />
+    <i class="fas fa-search"></i>
+  </div>
+    
+    <div class="coffee-products">
+
+      <article class="coffee-product product" data-name="Hazelnut Oasis" data-price="12">
+        <img src="../images/Sunrise_saviour.jpg" alt="Hazelnut Oasis">
+        <div class="coffee-details">
+          <h2>Hazelnut Oasis</h2>
+          <p>A warm hug in a cup enjoy our rich coffee beans balanced with a subtle hazelnut note.</p>
+          <h3>Tasting Notes</h3>
+          <ul>
+            <li>Nutty & smooth</li>
+            <li>Hints of chocolate</li>
+            <li>Light caramel finish</li>
+          </ul>
+          <span class="price">$5</span>
+          <button class="add-to-cart" data-name="Hazelnut Oasis" data-price="5" data-image="Sunrise_saviour.jpg">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="coffee-product product" data-name="Foamy Delight" data-price="14">
+        <img src="../images/latte.jpg" alt="Foamy Delight">
+        <div class="coffee-details">
+          <h2>Foamy Delight</h2>
+          <p>A creamy latte blend with a velvety foam finish for a smooth indulgence.</p>
+          <h3>Tasting Notes</h3>
+          <ul>
+            <li>Creamy & smooth</li>
+            <li>Light roasted sweetness</li>
+            <li>Subtle vanilla</li>
+          </ul>
+          <span class="price">$9.50</span>
+          <button class="add-to-cart" data-name="Foamy Delight" data-price="9.50" data-image="latte.jpg">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="coffee-product product" data-name="Refreshment Rush" data-price="10">
+        <img src="../images/iced_tea.jpg" alt="Refreshment Rush">
+        <div class="coffee-details">
+          <h2>Refreshment Rush</h2>
+          <p>A perfect blend of coffee with a creamy texture. The perfect energizer you need.</p>
+          <h3>Tasting Notes</h3>
+          <ul>
+            <li>Cool & refreshing</li>
+            <li>Balanced sweetness</li>
+            <li>Smooth body</li>
+          </ul>
+          <span class="price">$6.99</span>
+          <button class="add-to-cart" data-name="Refreshment Rush" data-price="6.99" data-image="iced_tea.jpg">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="coffee-product product" data-name="The Dunk Duo" data-price="8">
+        <img src="../images/donut.jpg" alt="The Dunk Duo">
+        <div class="coffee-details">
+          <h2>The Dunk Duo</h2>
+          <p>Classic coffee paired with a fresh donut — the ultimate comfort combo.</p>
+          <h3>Tasting Notes</h3>
+          <ul>
+            <li>Sweet & satisfying</li>
+            <li>Classic roast aroma</li>
+            <li>Perfect with dessert</li>
+          </ul>
+          <span class="price">$10</span>
+          <button class="add-to-cart" data-name="The Dunk Duo" data-price="10" data-image="donut.jpg">Add to Cart</button>
+        </div>
+      </article>
+
+      <article class="coffee-product product" data-name="O.G Brew" data-price="11">
+        <img src="../images/black_tea.jpg" alt="O.G Brew">
+        <div class="coffee-details">
+          <h2>O.G Brew</h2>
+          <p>Skip the sugar. Ditch the cream. Pure, bold, black coffee at its finest.</p>
+          <h3>Tasting Notes</h3>
+          <ul>
+            <li>Strong & bold</li>
+            <li>Earthy undertones</li>
+            <li>Smooth finish</li>
+          </ul>
+          <span class="price">$3.50</span>
+          <button class="add-to-cart" data-name="O.G Brew" data-price="3.50" data-image="black_tea.jpg">Add to Cart</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Bean Boutique. All Rights Reserved.</p>
+  </footer>
+  
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const addButtons = document.querySelectorAll(".add-to-cart");
+
+    addButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.name;
+        const price = button.dataset.price;
+        const image = button.dataset.image;
+
+        let cart = localStorage.getItem("cart");
+        let items = cart ? cart.split("||") : [];
+
+        let found = false;
+        for (let i = 0; i < items.length; i++) {
+          let parts = items[i].split("|");
+          if (parts[0] === name) {
+            parts[3] = parseInt(parts[3]) + 1; 
+            items[i] = parts.join("|");
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          items.push(`${name}|${price}|${image}|1`);
+        }
+
+        localStorage.setItem("cart", items.join("||"));
+        alert(`${name} added to cart!`);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

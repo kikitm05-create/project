@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Offers & Subscriptions - Bean Boutique</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">
+      <a href="../index.html"><img src="../images/logo.png" alt="Bean Boutique Logo"></a>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html"><i class="fas fa-home"></i> Home Page</a></li>
+        <li><a href="../htmlpages/coffee.html"><i class="fas fa-mug-hot"></i> Coffee Selection</a></li>
+        <li><a href="../htmlpages/brewing-equipment.html"><i class="fas fa-blender"></i> Brewing Equipment</a></li>
+        <li><a href="../htmlpages/events.html"><i class="fas fa-calendar-alt"></i> Events & Workshops</a></li>
+        <li><a href="../htmlpages/cart.html"><i class="fas fa-shopping-cart"></i> Shopping Cart</a></li>
+        <li><a href="../htmlpages/offers.html" class="active"><i class="fas fa-tags"></i> Special Offers</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+  </header>
+
+  
+  <main>
+    
+    <section class="subscriptions">
+      <h2>Coffee Subscription Plans</h2>
+      <p>Get fresh coffee delivered monthly and enjoy exclusive perks, including event access and seasonal blends!</p>
+
+      <div class="subscription-cards">
+
+        <div class="subscription-card">
+          <img src="../images/basic.jpg" alt="Basic Plan">
+          <h3>Basic Plan</h3>
+          <p>Choose 1 coffee blend per month:</p>
+          <ul>
+            <li>Hazelnut Oasis</li>
+            <li>Foamy Delight</li>
+            <li>Refreshment Rush</li>
+            <li>The Dunk Duo</li>
+            <li>O.G Brew</li>
+          </ul>
+          <p class="price">$12/month</p>
+          <button>Subscribe</button>
+        </div>
+
+        <div class="subscription-card">
+          <img src="../images/standard.jpg" alt="Standard Plan">
+          <h3>Standard Plan</h3>
+          <p>Receive 2 coffee blends per month, including a seasonal blend:</p>
+          <ul>
+            <li>Hazelnut Oasis</li>
+            <li>Foamy Delight</li>
+            <li>Refreshment Rush</li>
+            <li>The Dunk Duo</li>
+            <li>O.G Brew</li>
+            <li>Special Seasonal Blend (limited)</li>
+          </ul>
+          <p class="price">$22/month</p>
+          <ul>
+            <li>15% off all products</li>
+            <li>Free shipping</li>
+            <li>Early registration for workshops/events</li>
+          </ul>
+          <button>Subscribe</button>
+        </div>
+
+        <div class="subscription-card">
+          <img src="../images/premium.jpg" alt="Premium Plan">
+          <h3>Premium Plan</h3>
+          <p>Receive 4 coffee blends per month, including exclusive seasonal blends:</p>
+          <ul>
+            <li>Hazelnut Oasis</li>
+            <li>Foamy Delight</li>
+            <li>Refreshment Rush</li>
+            <li>The Dunk Duo</li>
+            <li>O.G Brew</li>
+            <li>Exclusive Seasonal Blends</li>
+          </ul>
+          <p class="price">$40/month</p>
+          <ul>
+            <li>20% off all products</li>
+            <li>Free shipping</li>
+            <li>Early access to all events/workshops</li>
+            <li>Personalized tasting recommendations</li>
+          </ul>
+          <button>Subscribe</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  
+  <footer>
+    &copy; 2025 Bean Boutique. All Rights Reserved.
+  </footer>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+  </script>
+
+</body>
+</html>
